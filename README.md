@@ -1,4 +1,4 @@
-# MGDS Role Chooser
+# MGDSB Role Chooser
 
 English | [Русский](README_ru.md)
 
@@ -35,19 +35,19 @@ The bot is configured through environment variables:
 
 | Variable | Required | Description |
 | --- | --- | --- |
-| `MGDS_ROLE_CHOOSER_TOKEN` | Yes | Discord bot token. Do not commit it to the repository. |
-| `MGDS_ROLE_CHOOSER_CONFIG_PATH` | No | Path to the YAML roles and channels configuration. Defaults to `config.yaml`. |
+| `MGDSB_ROLE_CHOOSER_TOKEN` | Yes | Discord bot token. Do not commit it to the repository. |
+| `MGDSB_ROLE_CHOOSER_CONFIG_PATH` | No | Path to the YAML roles and channels configuration. Defaults to `config.yaml`. |
 
-If a panel's `channel_ids` is empty, it is not posted. If `MGDS_ROLE_CHOOSER_CONFIG_PATH` is not set, the bot reads `config.yaml` from the current working directory.
+If a panel's `channel_ids` is empty, it is not posted. If `MGDSB_ROLE_CHOOSER_CONFIG_PATH` is not set, the bot reads `config.yaml` from the current working directory.
 
 > **Important:** panels are posted to every listed channel on **every** startup. To avoid duplicates, remove the channel IDs after posting. If a send fails, posting stops and the bot continues starting. After switching to this format, delete old messages and post the panels again.
 
 ## Running
 
 ```bash
-export MGDS_ROLE_CHOOSER_TOKEN="your_token"
+export MGDSB_ROLE_CHOOSER_TOKEN="your_token"
 # Optional; defaults to ./config.yaml
-export MGDS_ROLE_CHOOSER_CONFIG_PATH="config.yaml"
+export MGDSB_ROLE_CHOOSER_CONFIG_PATH="config.yaml"
 
 cargo run --release
 ```

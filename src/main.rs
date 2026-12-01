@@ -9,8 +9,8 @@ use serenity::all::GatewayIntents;
 use crate::handler::Handler;
 use crate::roles::{Config, send_role_panel};
 
-const TOKEN_ENV: &str = "MGDS_ROLE_CHOOSER_TOKEN";
-const CONFIG_PATH_ENV: &str = "MGDS_ROLE_CHOOSER_CONFIG_PATH";
+const TOKEN_ENV: &str = "MGDSB_ROLE_CHOOSER_TOKEN";
+const CONFIG_PATH_ENV: &str = "MGDSB_ROLE_CHOOSER_CONFIG_PATH";
 const DEFAULT_CONFIG_PATH: &str = "config.yaml";
 
 #[tokio::main]
@@ -19,7 +19,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
         .with_max_level(tracing::Level::INFO)
         .init();
 
-    tracing::info!("mgds role chooser");
+    tracing::info!("mgdsb role chooser");
 
     let token = get_token();
     let config = load_config();

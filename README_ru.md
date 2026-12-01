@@ -1,4 +1,4 @@
-# MGDS Role Chooser
+# MGDSB Role Chooser
 
 [English](README.md) | Русский
 
@@ -35,19 +35,19 @@ Discord-бот на Rust, который публикует на сервере 
 
 | Переменная | Обязательна | Описание |
 | --- | --- | --- |
-| `MGDS_ROLE_CHOOSER_TOKEN` | Да | Токен Discord-бота. Не коммитьте его в репозиторий. |
-| `MGDS_ROLE_CHOOSER_CONFIG_PATH` | Нет | Путь к YAML-конфигу ролей и каналов. По умолчанию `config.yaml`. |
+| `MGDSB_ROLE_CHOOSER_TOKEN` | Да | Токен Discord-бота. Не коммитьте его в репозиторий. |
+| `MGDSB_ROLE_CHOOSER_CONFIG_PATH` | Нет | Путь к YAML-конфигу ролей и каналов. По умолчанию `config.yaml`. |
 
-Если у панели пустой `channel_ids`, она не публикуется. Если `MGDS_ROLE_CHOOSER_CONFIG_PATH` не задан, бот читает `config.yaml` из текущей рабочей директории.
+Если у панели пустой `channel_ids`, она не публикуется. Если `MGDSB_ROLE_CHOOSER_CONFIG_PATH` не задан, бот читает `config.yaml` из текущей рабочей директории.
 
 > **Важно:** панели отправляются во все указанные каналы при **каждом** запуске. Чтобы не создавать дубликаты, уберите ID каналов после публикации. При ошибке отправки бот прекращает рассылку и продолжает запуск. После перехода на новый формат удалите старые сообщения и опубликуйте панели заново.
 
 ## Запуск
 
 ```bash
-export MGDS_ROLE_CHOOSER_TOKEN="ваш_токен"
+export MGDSB_ROLE_CHOOSER_TOKEN="ваш_токен"
 # Необязательно: по умолчанию используется ./config.yaml
-export MGDS_ROLE_CHOOSER_CONFIG_PATH="config.yaml"
+export MGDSB_ROLE_CHOOSER_CONFIG_PATH="config.yaml"
 
 cargo run --release
 ```
